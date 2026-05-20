@@ -1,6 +1,28 @@
 {
   "name": "Aer Lingus Flight Status",
-  "nodes": [],
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "aer-lingus-flight",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "11111111-1111-1111-1111-111111111111",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300],
+      "webhookId": "aer-lingus-flight-webhook",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "PLACEHOLDER",
+          "name": "Webhook Auth"
+        }
+      }
+    }
+  ],
   "connections": {},
   "settings": {
     "executionOrder": "v1",
