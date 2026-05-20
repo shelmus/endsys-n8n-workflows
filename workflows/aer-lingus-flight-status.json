@@ -32,6 +32,43 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://aerodatabox.p.rapidapi.com/flights/number/{{ $json.flight }}/{{ $json.date }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            { "name": "withAircraftImage", "value": "false" },
+            { "name": "withLocation", "value": "false" }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "X-RapidAPI-Host", "value": "aerodatabox.p.rapidapi.com" }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": { "responseFormat": "json" }
+          }
+        }
+      },
+      "id": "33333333-3333-3333-3333-333333333333",
+      "name": "AeroDataBox: Flight Status",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [680, 300],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "PLACEHOLDER",
+          "name": "RapidAPI - AeroDataBox"
+        }
+      }
     }
   ],
   "connections": {
@@ -39,6 +76,13 @@
       "main": [
         [
           { "node": "Validate Input", "type": "main", "index": 0 }
+        ]
+      ]
+    },
+    "Validate Input": {
+      "main": [
+        [
+          { "node": "AeroDataBox: Flight Status", "type": "main", "index": 0 }
         ]
       ]
     }
