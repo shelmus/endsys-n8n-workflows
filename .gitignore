@@ -1,0 +1,17 @@
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+*.swp
+*~
+
+# Secrets (defensive — workflow JSON should never contain these,
+# but block any accidental local env/credentials file)
+.env
+.env.*
+*credentials*.json
+!workflows/*credentials*.json.example
+secrets/
+
+# n8n local dev artefacts (in case the user runs n8n locally in this dir)
+.n8n/
