@@ -122,6 +122,39 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [1120, 400]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Content-Type", "value": "application/json" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"contents\": [{\n    \"parts\": [{\n      \"text\": \"You are formatting a flight-status update for a Discord channel. Write a concise message (under 500 chars) using Discord markdown.\\n\\nInclude in this order:\\n1. ✈️ Flight number, airline (Aer Lingus), and route (origin → destination IATA + city names)\\n2. Current status (e.g., On Time, Delayed, Boarding, Departed, Landed, Cancelled) in **bold**\\n3. Scheduled vs actual (or estimated) departure time, in the departure airport's local timezone\\n4. Scheduled vs actual (or estimated) arrival time, in the arrival airport's local timezone\\n5. Terminal and gate if available\\n\\nDo NOT add commentary, disclaimers, or speculation.\\n\\nFlight data JSON:\\n\" + JSON.stringify($json.flight)\n    }]\n  }],\n  \"generationConfig\": {\n    \"temperature\": 0.2,\n    \"maxOutputTokens\": 400\n  }\n}",
+        "options": {
+          "response": {
+            "response": { "responseFormat": "json" }
+          }
+        }
+      },
+      "id": "77777777-7777-7777-7777-777777777777",
+      "name": "Gemini: Format Message",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1340, 220],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "PLACEHOLDER",
+          "name": "Google Gemini"
+        }
+      }
     }
   ],
   "connections": {
@@ -138,6 +171,13 @@
       "main": [
         [{ "node": "Extract First Flight", "type": "main", "index": 0 }],
         [{ "node": "Throw Not Found", "type": "main", "index": 0 }]
+      ]
+    },
+    "Extract First Flight": {
+      "main": [
+        [
+          { "node": "Gemini: Format Message", "type": "main", "index": 0 }
+        ]
       ]
     }
   },
