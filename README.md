@@ -32,7 +32,8 @@ Create these with the **exact names** below (Settings → Credentials → New):
 | `Webhook Auth` | Header Auth | Name: `X-Auth-Token`, Value: a long random string of your choosing |
 | `RapidAPI - AeroDataBox` | Header Auth | Name: `X-RapidAPI-Key`, Value: your RapidAPI key |
 | `Google Gemini` | Header Auth | Name: `x-goog-api-key`, Value: your Gemini API key |
-| `Discord Flight Channel` | HTTP Header Auth | Name: `Authorization`, Value: `` (leave blank; Discord webhooks need no auth — this credential is used only so the URL stays out of the JSON; paste the full webhook URL into the credential's notes and into the node's URL field after import) |
+
+The Discord webhook URL is not stored as an n8n credential — instead, paste it directly into the **`url`** field of both Discord HTTP Request nodes (`Discord: Post Message` and `Discord: Post Error`) in the workflow editor after import. Discord webhook URLs are themselves the secret, and the workflow JSON ships with a clearly-marked placeholder (`https://discord.com/api/webhooks/REPLACE_WITH_YOUR_WEBHOOK_ID/REPLACE_WITH_YOUR_WEBHOOK_TOKEN`) that n8n will reject until you replace it.
 
 ### Triggering the workflow
 
