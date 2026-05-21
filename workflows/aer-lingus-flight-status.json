@@ -155,6 +155,27 @@
           "name": "Google Gemini"
         }
       }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://discord.com/api/webhooks/REPLACE_WITH_YOUR_WEBHOOK_ID/REPLACE_WITH_YOUR_WEBHOOK_TOKEN",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Content-Type", "value": "application/json" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"content\": {{ JSON.stringify($json.candidates[0].content.parts[0].text) }}\n}",
+        "options": {}
+      },
+      "id": "88888888-8888-8888-8888-888888888888",
+      "name": "Discord: Post Message",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1560, 220]
     }
   ],
   "connections": {
@@ -177,6 +198,13 @@
       "main": [
         [
           { "node": "Gemini: Format Message", "type": "main", "index": 0 }
+        ]
+      ]
+    },
+    "Gemini: Format Message": {
+      "main": [
+        [
+          { "node": "Discord: Post Message", "type": "main", "index": 0 }
         ]
       ]
     }
