@@ -176,6 +176,20 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [1560, 220]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={ \"ok\": true, \"message_sent\": true }",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "99999999-9999-9999-9999-999999999999",
+      "name": "Respond OK",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [1780, 220]
     }
   ],
   "connections": {
@@ -205,6 +219,13 @@
       "main": [
         [
           { "node": "Discord: Post Message", "type": "main", "index": 0 }
+        ]
+      ]
+    },
+    "Discord: Post Message": {
+      "main": [
+        [
+          { "node": "Respond OK", "type": "main", "index": 0 }
         ]
       ]
     }
