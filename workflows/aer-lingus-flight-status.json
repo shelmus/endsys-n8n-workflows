@@ -190,6 +190,35 @@
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
       "position": [1780, 220]
+    },
+    {
+      "parameters": {},
+      "id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
+      "name": "On Error",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [240, 600]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://discord.com/api/webhooks/REPLACE_WITH_YOUR_WEBHOOK_ID/REPLACE_WITH_YOUR_WEBHOOK_TOKEN",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Content-Type", "value": "application/json" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"content\": {{ JSON.stringify(\"⚠️ Flight check failed at \" + ($json.execution.startedAt ?? \"unknown time\") + \"\\nNode: \" + ($json.execution.lastNodeExecuted ?? \"?\") + \"\\nReason: \" + ($json.execution.error.message ?? \"unknown error\")) }}\n}",
+        "options": {}
+      },
+      "id": "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb",
+      "name": "Discord: Post Error",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [460, 600]
     }
   ],
   "connections": {
@@ -226,6 +255,13 @@
       "main": [
         [
           { "node": "Respond OK", "type": "main", "index": 0 }
+        ]
+      ]
+    },
+    "On Error": {
+      "main": [
+        [
+          { "node": "Discord: Post Error", "type": "main", "index": 0 }
         ]
       ]
     }
